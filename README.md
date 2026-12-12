@@ -109,7 +109,11 @@ docker compose up -d          # artex 이미지 + postgres 를 함께 기동
 상류 이미지에는 자주 쓰는 도구(ripgrep·curl·vim·npm·nmap 등)가 들어 있고, compose 로 기동하면 `./skills` 와 `./data` 는 바인드 마운트로 호스트에 남아 컨테이너를 다시 만들어도 보존됩니다. 다만 위 경고대로 지금은 이 이미지를 받을 수 없어 이 Docker 경로를 바로 쓸 수 없으니, 한국어판은 아래 소스 컴파일 경로로 빌드하십시오.
 
 ### 그 밖의 설치 방법
-
+- 클라우드에 배포 시 build.sh 대신에 build-cloud.sh 을 클라우드 RUN(실행) 명령어에 추가 하면 된다. 참고로, 로그인 암호를 잊어버렸을 때 reset-password.sh 을 실행하는 대신에 암호를 변경하는 간단한 방법을 소개하자면 DB에서 아래 SQL문을 실행 후 출력 된 암호를 settins 테이블의 auth.password.hash 키의 값으로 변경해 주면 간단히 암호를 변경 할 수 있다.
+```
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+select crypt('새비밀번호', gen_salt('bf'));
+```
 원본 저장소는 설치 스크립트(`./install.sh`), 사전 컴파일 바이너리(Releases), 소스 단일 바이너리 컴파일 등 여러 방법을 제공합니다. 명령과 절차는 [`README.zh.md`](README.zh.md#安装)의 "安装"(설치) 절에 정리되어 있으며, 아래 핵심만 옮깁니다.
 
 - **설치 스크립트:** `./install.sh` 를 실행하면 Docker 감지·설치 후 "① 전부 Docker" 또는 "② 로컬 컴파일 실행"을 고르게 합니다. 다만 기본값인 "① 전부 Docker" 는 위 빠른 시작과 같은 상류 이미지(`autumn27/artex`)를 받으려 하는데, 그 이미지가 현재 Docker Hub 에서 내려가 받을 수 없으므로(위 경고 참조) 이 경로는 지금 이미지 pull 에서 실패합니다. 스크립트도 그 상황을 감지하면 같은 안내를 내고 중단합니다. 한국어판 화면·출력은 "② 로컬 컴파일 실행"을 고르거나 아래 **소스에서 단일 바이너리 컴파일** 경로로 빌드하십시오.
