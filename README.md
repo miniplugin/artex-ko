@@ -109,7 +109,7 @@ docker compose up -d          # artex 이미지 + postgres 를 함께 기동
 상류 이미지에는 자주 쓰는 도구(ripgrep·curl·vim·npm·nmap 등)가 들어 있고, compose 로 기동하면 `./skills` 와 `./data` 는 바인드 마운트로 호스트에 남아 컨테이너를 다시 만들어도 보존됩니다. 다만 위 경고대로 지금은 이 이미지를 받을 수 없어 이 Docker 경로를 바로 쓸 수 없으니, 한국어판은 아래 소스 컴파일 경로로 빌드하십시오.
 
 ### 그 밖의 설치 방법
-- 클라우드에 배포 시 build.sh 대신에 build-cloud.sh 을 start.sh 대신에 start-cloud.sh 로 클라우드 실행 명령어 란에 추가 하면 된다. 참고로, 로그인 암호를 잊어버렸을 때 reset-password.sh 을 실행하는 대신에 암호를 변경하는 간단한 방법을 소개하자면 DB에서 아래 SQL문에서 NewPassword 값을 변경해 실행 후 출력 된 암호를 settings 테이블의 auth.password.hash 키의 값으로 변경해 주면 간단히 암호를 변경 할 수 있다.
+- 클라우드에 배포 시 build.sh 대신에 build-cloud.sh 을 start.sh 대신에 start-cloud.sh 로 클라우드 실행 명령어 란에 추가 하면 된다. 참고로, 로그인 암호를 잊어버렸을 때 reset-password.sh 을 실행하는 대신에 암호를 변경하는 간단한 방법을 소개하자면 DB에서 아래 SQL문에서 NewPassword 값을 변경해 실행 후 출력 된 암호를 settings 테이블의 auth.password.hash 키의 값으로 변경해 주면 간단히 암호를 변경 할 수 있습니다.
 ```
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 select crypt('NewPassword', gen_salt('bf'));
